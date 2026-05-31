@@ -1,0 +1,1018 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>IceDews Labs — Engineering Tomorrow</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+  :root {
+    --ice-1: #e0f7ff;
+    --ice-2: #b3ecff;
+    --ice-3: #5dcaf9;
+    --ice-4: #0da8e8;
+    --ice-5: #0078b5;
+    --ice-6: #004f7c;
+    --dew-1: #e8fff4;
+    --dew-2: #9fecd3;
+    --dew-3: #3dd6a8;
+    --dark: #050d18;
+    --dark-2: #0b1828;
+    --dark-3: #0f2035;
+    --dark-4: #153050;
+    --text-p: #cce9f8;
+    --text-s: #7ab3d1;
+    --font-head: 'Syne', sans-serif;
+    --font-body: 'DM Sans', sans-serif;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--dark);
+    color: var(--text-p);
+    font-family: var(--font-body);
+    font-weight: 400;
+    line-height: 1.7;
+    overflow-x: hidden;
+  }
+
+  /* ── GRID NOISE BACKGROUND ── */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(13,168,232,0.03) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(13,168,232,0.03) 1px, transparent 1px);
+    background-size: 60px 60px;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 1.2rem 5%;
+    background: rgba(5,13,24,0.75);
+    backdrop-filter: blur(16px);
+    border-bottom: 1px solid rgba(93,202,249,0.08);
+  }
+
+  .logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    text-decoration: none;
+  }
+
+  .logo-icon {
+    width: 36px;
+    height: 36px;
+    position: relative;
+  }
+
+  .logo-text {
+    font-family: var(--font-head);
+    font-size: 1.35rem;
+    font-weight: 800;
+    color: #fff;
+    letter-spacing: -0.5px;
+  }
+
+  .logo-text span { color: var(--ice-3); }
+
+  nav ul {
+    display: flex;
+    gap: 2.5rem;
+    list-style: none;
+  }
+
+  nav ul a {
+    font-family: var(--font-body);
+    font-size: 0.88rem;
+    font-weight: 500;
+    color: var(--text-s);
+    text-decoration: none;
+    letter-spacing: 0.5px;
+    transition: color 0.2s;
+  }
+
+  nav ul a:hover { color: var(--ice-3); }
+
+  .nav-cta {
+    background: transparent;
+    border: 1px solid var(--ice-4);
+    color: var(--ice-3) !important;
+    padding: 0.45rem 1.2rem;
+    border-radius: 50px;
+    transition: background 0.2s, color 0.2s !important;
+  }
+
+  .nav-cta:hover {
+    background: var(--ice-4) !important;
+    color: #fff !important;
+  }
+
+  /* ── HERO ── */
+  .hero {
+    position: relative;
+    z-index: 1;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 8rem 5% 5rem;
+    overflow: hidden;
+  }
+
+  .hero-glow {
+    position: absolute;
+    top: 20%;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 700px;
+    height: 700px;
+    background: radial-gradient(ellipse at center, rgba(13,168,232,0.12) 0%, transparent 65%);
+    pointer-events: none;
+  }
+
+  .hero-glow-2 {
+    position: absolute;
+    bottom: -10%;
+    right: -10%;
+    width: 500px;
+    height: 500px;
+    background: radial-gradient(ellipse at center, rgba(61,214,168,0.07) 0%, transparent 65%);
+    pointer-events: none;
+  }
+
+  .badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: rgba(13,168,232,0.1);
+    border: 1px solid rgba(13,168,232,0.25);
+    color: var(--ice-3);
+    font-size: 0.78rem;
+    font-weight: 500;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    padding: 0.35rem 1rem;
+    border-radius: 50px;
+    margin-bottom: 1.8rem;
+    animation: fadeUp 0.6s ease both;
+  }
+
+  .badge-dot {
+    width: 6px;
+    height: 6px;
+    background: var(--dew-3);
+    border-radius: 50%;
+    animation: pulse 2s infinite;
+  }
+
+  @keyframes pulse {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.5; transform: scale(0.8); }
+  }
+
+  h1 {
+    font-family: var(--font-head);
+    font-size: clamp(3rem, 7vw, 6.5rem);
+    font-weight: 800;
+    line-height: 1.0;
+    letter-spacing: -2px;
+    color: #fff;
+    max-width: 900px;
+    animation: fadeUp 0.7s 0.1s ease both;
+  }
+
+  h1 .accent { color: var(--ice-3); }
+  h1 .accent-g { color: var(--dew-3); }
+
+  .hero-sub {
+    font-size: 1.15rem;
+    color: var(--text-s);
+    max-width: 560px;
+    margin: 1.8rem auto 2.8rem;
+    font-weight: 300;
+    animation: fadeUp 0.7s 0.2s ease both;
+  }
+
+  .hero-btns {
+    display: flex;
+    gap: 1rem;
+    animation: fadeUp 0.7s 0.3s ease both;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  .btn-primary {
+    background: var(--ice-4);
+    color: #fff;
+    border: none;
+    padding: 0.85rem 2.2rem;
+    border-radius: 50px;
+    font-family: var(--font-body);
+    font-size: 0.95rem;
+    font-weight: 500;
+    cursor: pointer;
+    text-decoration: none;
+    transition: background 0.2s, transform 0.15s;
+    display: inline-block;
+  }
+
+  .btn-primary:hover { background: var(--ice-5); transform: translateY(-2px); }
+
+  .btn-outline {
+    background: transparent;
+    color: var(--text-p);
+    border: 1px solid rgba(255,255,255,0.15);
+    padding: 0.85rem 2.2rem;
+    border-radius: 50px;
+    font-family: var(--font-body);
+    font-size: 0.95rem;
+    font-weight: 500;
+    cursor: pointer;
+    text-decoration: none;
+    transition: border-color 0.2s, transform 0.15s;
+    display: inline-block;
+  }
+
+  .btn-outline:hover { border-color: var(--ice-3); transform: translateY(-2px); }
+
+  /* STATS */
+  .stats-bar {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    justify-content: center;
+    gap: 3rem;
+    flex-wrap: wrap;
+    padding: 3rem 5%;
+    margin-top: 1rem;
+    animation: fadeUp 0.7s 0.5s ease both;
+  }
+
+  .stat { text-align: center; }
+
+  .stat-num {
+    font-family: var(--font-head);
+    font-size: 2.2rem;
+    font-weight: 800;
+    color: #fff;
+    line-height: 1;
+  }
+
+  .stat-num span { color: var(--ice-3); }
+  .stat-label { font-size: 0.82rem; color: var(--text-s); margin-top: 4px; letter-spacing: 0.5px; }
+
+  /* DIVIDER */
+  .divider {
+    width: 100%;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(93,202,249,0.2), transparent);
+    margin: 0 auto;
+    max-width: 1100px;
+  }
+
+  /* ── SECTIONS ── */
+  section {
+    position: relative;
+    z-index: 1;
+    padding: 6rem 5%;
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+
+  .section-label {
+    font-size: 0.75rem;
+    font-weight: 500;
+    letter-spacing: 2.5px;
+    text-transform: uppercase;
+    color: var(--ice-3);
+    margin-bottom: 0.8rem;
+  }
+
+  h2 {
+    font-family: var(--font-head);
+    font-size: clamp(2rem, 4vw, 3.2rem);
+    font-weight: 800;
+    color: #fff;
+    letter-spacing: -1px;
+    line-height: 1.1;
+  }
+
+  h2 .accent { color: var(--ice-3); }
+
+  .section-desc {
+    font-size: 1.05rem;
+    color: var(--text-s);
+    max-width: 540px;
+    margin-top: 1rem;
+    font-weight: 300;
+  }
+
+  /* ── SERVICES ── */
+  .services-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 1.5px;
+    margin-top: 4rem;
+    background: rgba(93,202,249,0.06);
+    border: 1px solid rgba(93,202,249,0.08);
+    border-radius: 20px;
+    overflow: hidden;
+  }
+
+  .service-card {
+    background: var(--dark-2);
+    padding: 2.5rem 2rem;
+    transition: background 0.25s;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .service-card::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, var(--ice-4), var(--dew-3));
+    transform: scaleX(0);
+    transition: transform 0.3s;
+    transform-origin: left;
+  }
+
+  .service-card:hover { background: var(--dark-3); }
+  .service-card:hover::after { transform: scaleX(1); }
+
+  .service-icon {
+    width: 48px;
+    height: 48px;
+    background: rgba(13,168,232,0.1);
+    border: 1px solid rgba(13,168,232,0.2);
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 1.4rem;
+    font-size: 1.4rem;
+  }
+
+  .service-card h3 {
+    font-family: var(--font-head);
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: #fff;
+    margin-bottom: 0.6rem;
+  }
+
+  .service-card p {
+    font-size: 0.9rem;
+    color: var(--text-s);
+    line-height: 1.65;
+  }
+
+  /* ── ABOUT / FEATURE ── */
+  .about-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 5rem;
+    align-items: center;
+    margin-top: 2rem;
+  }
+
+  .about-visual {
+    position: relative;
+    height: 420px;
+  }
+
+  .about-card {
+    position: absolute;
+    background: var(--dark-3);
+    border: 1px solid rgba(93,202,249,0.1);
+    border-radius: 16px;
+    padding: 1.5rem;
+    backdrop-filter: blur(8px);
+  }
+
+  .about-card-main {
+    top: 0; left: 0; right: 0;
+    bottom: 140px;
+  }
+
+  .about-card-float {
+    bottom: 0; left: 10%; right: 10%;
+    background: var(--dark-4);
+    border-color: rgba(61,214,168,0.2);
+  }
+
+  .code-line {
+    font-family: 'DM Mono', 'Courier New', monospace;
+    font-size: 0.8rem;
+    color: var(--text-s);
+    margin: 3px 0;
+  }
+  .code-line .kw { color: var(--ice-3); }
+  .code-line .str { color: var(--dew-3); }
+  .code-line .fn { color: #c9a2fb; }
+  .code-line .cm { color: #4a6480; }
+
+  .about-features { display: flex; flex-direction: column; gap: 1.5rem; }
+
+  .feat-item { display: flex; gap: 1rem; align-items: flex-start; }
+
+  .feat-icon {
+    width: 38px;
+    height: 38px;
+    flex-shrink: 0;
+    background: rgba(13,168,232,0.08);
+    border: 1px solid rgba(13,168,232,0.15);
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.1rem;
+    margin-top: 2px;
+  }
+
+  .feat-item h4 {
+    font-family: var(--font-head);
+    font-size: 0.95rem;
+    font-weight: 700;
+    color: #fff;
+    margin-bottom: 3px;
+  }
+
+  .feat-item p { font-size: 0.86rem; color: var(--text-s); }
+
+  /* ── TECH STACK ── */
+  .tech-section {
+    text-align: center;
+  }
+
+  .tech-scroll {
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+    justify-content: center;
+    margin-top: 3rem;
+  }
+
+  .tech-pill {
+    background: rgba(11,24,40,0.8);
+    border: 1px solid rgba(93,202,249,0.1);
+    color: var(--text-s);
+    font-size: 0.85rem;
+    font-weight: 500;
+    padding: 0.55rem 1.3rem;
+    border-radius: 50px;
+    transition: border-color 0.2s, color 0.2s;
+    cursor: default;
+  }
+
+  .tech-pill:hover { border-color: var(--ice-3); color: var(--ice-2); }
+
+  /* ── TESTIMONIALS ── */
+  .testi-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 1.5rem;
+    margin-top: 3.5rem;
+  }
+
+  .testi-card {
+    background: var(--dark-2);
+    border: 1px solid rgba(93,202,249,0.08);
+    border-radius: 18px;
+    padding: 2rem;
+    transition: border-color 0.2s;
+  }
+
+  .testi-card:hover { border-color: rgba(93,202,249,0.25); }
+
+  .stars { color: var(--ice-3); font-size: 0.85rem; margin-bottom: 1rem; letter-spacing: 2px; }
+
+  .testi-text {
+    font-size: 0.93rem;
+    color: var(--text-p);
+    line-height: 1.7;
+    font-style: italic;
+    margin-bottom: 1.5rem;
+  }
+
+  .testi-author { display: flex; align-items: center; gap: 12px; }
+
+  .avatar {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: var(--font-head);
+    font-weight: 800;
+    font-size: 0.85rem;
+    color: #fff;
+    flex-shrink: 0;
+  }
+
+  .avatar-blue { background: linear-gradient(135deg, var(--ice-4), var(--ice-5)); }
+  .avatar-green { background: linear-gradient(135deg, var(--dew-3), #0a8c65); }
+  .avatar-purple { background: linear-gradient(135deg, #a855f7, #6d28d9); }
+
+  .author-name { font-size: 0.88rem; font-weight: 500; color: #fff; }
+  .author-role { font-size: 0.78rem; color: var(--text-s); }
+
+  /* ── CTA BANNER ── */
+  .cta-banner {
+    position: relative;
+    z-index: 1;
+    background: linear-gradient(135deg, var(--dark-3), var(--dark-4));
+    border: 1px solid rgba(93,202,249,0.15);
+    border-radius: 24px;
+    padding: 5rem 5%;
+    text-align: center;
+    margin: 0 5% 6rem;
+    overflow: hidden;
+  }
+
+  .cta-banner::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    left: -20%;
+    width: 600px;
+    height: 600px;
+    background: radial-gradient(ellipse, rgba(13,168,232,0.08) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .cta-banner h2 { margin-bottom: 1rem; }
+  .cta-banner p { color: var(--text-s); max-width: 500px; margin: 0 auto 2.5rem; }
+
+  /* ── FOOTER ── */
+  footer {
+    position: relative;
+    z-index: 1;
+    border-top: 1px solid rgba(93,202,249,0.07);
+    padding: 4rem 5% 2.5rem;
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr 1fr;
+    gap: 3rem;
+    max-width: 1300px;
+    margin: 0 auto;
+  }
+
+  .footer-brand p { font-size: 0.88rem; color: var(--text-s); margin-top: 1rem; max-width: 280px; }
+
+  .footer-col h5 {
+    font-family: var(--font-head);
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: #fff;
+    letter-spacing: 0.5px;
+    margin-bottom: 1.2rem;
+  }
+
+  .footer-col ul { list-style: none; }
+
+  .footer-col li { margin-bottom: 0.65rem; }
+
+  .footer-col a {
+    font-size: 0.86rem;
+    color: var(--text-s);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+
+  .footer-col a:hover { color: var(--ice-3); }
+
+  .footer-bottom {
+    max-width: 1300px;
+    margin: 0 auto;
+    padding: 1.5rem 5%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-top: 1px solid rgba(255,255,255,0.04);
+    font-size: 0.8rem;
+    color: var(--text-s);
+  }
+
+  .footer-bottom-links { display: flex; gap: 1.5rem; }
+  .footer-bottom-links a { color: var(--text-s); text-decoration: none; }
+  .footer-bottom-links a:hover { color: var(--ice-3); }
+
+  /* ── ICE CRYSTAL SVG LOGO ── */
+  .crystal { animation: spin-slow 12s linear infinite; transform-origin: center; }
+
+  @keyframes spin-slow {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .floating {
+    animation: float 5s ease-in-out infinite;
+  }
+
+  @keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+  }
+
+  /* ── HERO VISUAL SIDE ── */
+  .hero-visual {
+    margin-top: 4rem;
+    animation: fadeUp 0.8s 0.4s ease both;
+    position: relative;
+    z-index: 1;
+  }
+
+  .hero-card-row {
+    display: flex;
+    gap: 1rem;
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+
+  .mini-card {
+    background: rgba(11,24,40,0.8);
+    border: 1px solid rgba(93,202,249,0.12);
+    border-radius: 14px;
+    padding: 1.2rem 1.5rem;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    backdrop-filter: blur(12px);
+  }
+
+  .mini-card-dot { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; }
+  .dot-blue { background: var(--ice-3); }
+  .dot-green { background: var(--dew-3); }
+  .dot-amber { background: #f59e0b; }
+
+  .mini-card-text { font-size: 0.82rem; font-weight: 500; color: var(--text-p); }
+  .mini-card-sub { font-size: 0.72rem; color: var(--text-s); }
+
+  @media (max-width: 900px) {
+    .about-grid { grid-template-columns: 1fr; }
+    footer { grid-template-columns: 1fr 1fr; }
+    .about-visual { height: 300px; }
+  }
+
+  @media (max-width: 600px) {
+    nav ul { display: none; }
+    footer { grid-template-columns: 1fr; }
+    .stats-bar { gap: 2rem; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="logo">
+    <svg class="logo-icon" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <circle cx="18" cy="18" r="17" stroke="#0da8e8" stroke-width="1" opacity="0.4"/>
+      <g class="crystal">
+        <line x1="18" y1="4" x2="18" y2="32" stroke="#5dcaf9" stroke-width="1.5" stroke-linecap="round"/>
+        <line x1="4" y1="18" x2="32" y2="18" stroke="#5dcaf9" stroke-width="1.5" stroke-linecap="round"/>
+        <line x1="7" y1="7" x2="29" y2="29" stroke="#3dd6a8" stroke-width="1" stroke-linecap="round" opacity="0.7"/>
+        <line x1="29" y1="7" x2="7" y2="29" stroke="#3dd6a8" stroke-width="1" stroke-linecap="round" opacity="0.7"/>
+        <circle cx="18" cy="18" r="4" fill="#0da8e8" opacity="0.9"/>
+        <circle cx="18" cy="4" r="2" fill="#5dcaf9"/>
+        <circle cx="18" cy="32" r="2" fill="#5dcaf9"/>
+        <circle cx="4" cy="18" r="2" fill="#5dcaf9"/>
+        <circle cx="32" cy="18" r="2" fill="#5dcaf9"/>
+      </g>
+    </svg>
+    <span class="logo-text">Ice<span>Dews</span> Labs</span>
+  </a>
+  <ul>
+    <li><a href="#services">Services</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#stack">Tech Stack</a></li>
+
+    <li><a href="#contact" class="nav-cta">Contact Us</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-glow"></div>
+  <div class="hero-glow-2"></div>
+
+  <div class="badge">
+    <div class="badge-dot"></div>
+    Next-Gen Software Engineering
+  </div>
+
+  <h1>
+    Building Systems<br>
+    That <span class="accent">Scale</span> Without<br>
+    <span class="accent-g">Limits</span>
+  </h1>
+
+  <p class="hero-sub">
+    IceDews Labs crafts enterprise-grade software, cloud infrastructure, and AI-powered products for companies that refuse to settle for ordinary.
+  </p>
+
+  <div class="hero-btns">
+    <a href="#services" class="btn-primary">Explore Services</a>
+    <a href="#contact" class="btn-outline">Start a Project →</a>
+  </div>
+
+  <div class="hero-visual">
+    <div class="hero-card-row floating">
+      <div class="mini-card">
+        <div class="mini-card-dot dot-green"></div>
+        <div>
+          <div class="mini-card-text">Deployment Live</div>
+          <div class="mini-card-sub">api.icedewslabs.io · v2.4.1</div>
+        </div>
+      </div>
+      <div class="mini-card">
+        <div class="mini-card-dot dot-blue"></div>
+        <div>
+          <div class="mini-card-text">99.98% Uptime</div>
+          <div class="mini-card-sub">Last 365 days</div>
+        </div>
+      </div>
+      <div class="mini-card">
+        <div class="mini-card-dot dot-amber"></div>
+        <div>
+          <div class="mini-card-text">120ms Avg Response</div>
+          <div class="mini-card-sub">Global CDN · 14 regions</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- STATS -->
+<div class="stats-bar">
+  <div class="stat">
+    <div class="stat-num">200<span>+</span></div>
+    <div class="stat-label">Projects Shipped</div>
+  </div>
+  <div class="stat">
+    <div class="stat-num">98<span>%</span></div>
+    <div class="stat-label">Client Satisfaction</div>
+  </div>
+  <div class="stat">
+    <div class="stat-num">50<span>+</span></div>
+    <div class="stat-label">Enterprise Clients</div>
+  </div>
+  <div class="stat">
+    <div class="stat-num">7<span>+</span></div>
+    <div class="stat-label">Years of Excellence</div>
+  </div>
+</div>
+
+<div class="divider" style="margin: 0 auto;"></div>
+
+<!-- SERVICES -->
+<section id="services">
+  <div class="section-label">What We Do</div>
+  <h2>Services Built for<br><span class="accent">Serious Teams</span></h2>
+  <p class="section-desc">End-to-end engineering and product capabilities — from idea to production at scale.</p>
+
+  <div class="services-grid">
+    <div class="service-card">
+      <div class="service-icon">🏗️</div>
+      <h3>Cloud Architecture</h3>
+      <p>Design and deployment of resilient, auto-scaling cloud infrastructure on AWS, GCP, and Azure with zero-downtime strategies.</p>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">⚡</div>
+      <h3>Full-Stack Development</h3>
+      <p>Modern web and mobile applications powered by React, Next.js, Node.js, and Go — performance first, every time.</p>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">🤖</div>
+      <h3>AI & Machine Learning</h3>
+      <p>Custom LLM integrations, predictive analytics, computer vision, and intelligent automation pipelines for real business impact.</p>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">🔒</div>
+      <h3>Cybersecurity</h3>
+      <p>Penetration testing, security audits, zero-trust architecture, and compliance frameworks (SOC2, ISO 27001, GDPR).</p>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">🔗</div>
+      <h3>API & Microservices</h3>
+      <p>High-throughput API design, service mesh architectures, and event-driven systems that handle millions of requests.</p>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">📊</div>
+      <h3>Data Engineering</h3>
+      <p>Real-time pipelines, data lakes, BI dashboards, and analytics infrastructure that turns data into strategic advantage.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="about-grid">
+    <div>
+      <div class="section-label">Why IceDews Labs</div>
+      <h2>Precision<br><span class="accent">Engineering</span><br>at Every Layer</h2>
+      <p class="section-desc" style="margin-bottom: 2.5rem;">We don't just write code — we engineer systems that think ahead. Our teams combine deep technical expertise with product intuition.</p>
+
+      <div class="about-features">
+        <div class="feat-item">
+          <div class="feat-icon">🧊</div>
+          <div>
+            <h4>Crystal Clear Architecture</h4>
+            <p>Every system designed with clarity — documented, tested, and built to last beyond the MVP.</p>
+          </div>
+        </div>
+        <div class="feat-item">
+          <div class="feat-icon">💧</div>
+          <div>
+            <h4>Agile Delivery, Zero Compromise</h4>
+            <p>2-week sprints with live demos, transparent metrics, and no black-box development.</p>
+          </div>
+        </div>
+        <div class="feat-item">
+          <div class="feat-icon">🌐</div>
+          <div>
+            <h4>Global-Scale by Default</h4>
+            <p>Infrastructure designed for international scale from day one — CDN, multi-region, and fault-tolerant.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="about-visual">
+      <div class="about-card about-card-main">
+        <div style="display:flex; align-items:center; gap:8px; margin-bottom:1.2rem;">
+          <div style="width:10px;height:10px;border-radius:50%;background:#ef4444;"></div>
+          <div style="width:10px;height:10px;border-radius:50%;background:#f59e0b;"></div>
+          <div style="width:10px;height:10px;border-radius:50%;background:#22c55e;"></div>
+          <span style="font-size:0.72rem;color:var(--text-s);margin-left:8px;">icedews-core / deploy.ts</span>
+        </div>
+        <div class="code-line"><span class="kw">import</span> { deploy, scale } <span class="kw">from</span> <span class="str">'@icedews/core'</span></div>
+        <div class="code-line" style="margin-top:8px;"><span class="cm">// Auto-scaling deployment pipeline</span></div>
+        <div class="code-line"><span class="kw">const</span> cluster = <span class="kw">await</span> <span class="fn">deploy</span>({</div>
+        <div class="code-line" style="padding-left:16px;">region: <span class="str">'global'</span>,</div>
+        <div class="code-line" style="padding-left:16px;">replicas: <span class="str">auto</span>,</div>
+        <div class="code-line" style="padding-left:16px;">uptime: <span class="str">'99.99%'</span>,</div>
+        <div class="code-line" style="padding-left:16px;">security: <span class="str">'zero-trust'</span></div>
+        <div class="code-line">})</div>
+        <div class="code-line" style="margin-top:8px;"><span class="kw">await</span> <span class="fn">scale</span>(cluster, { <span class="str">maxNodes</span>: 500 })</div>
+        <div style="margin-top:1.5rem; padding: 0.6rem 1rem; background:rgba(61,214,168,0.08); border:1px solid rgba(61,214,168,0.2); border-radius:8px;">
+          <span style="font-size:0.75rem;color:var(--dew-3);">✓ Deployed to 14 regions in 38s</span>
+        </div>
+      </div>
+      <div class="about-card about-card-float">
+        <div style="display:flex;justify-content:space-between;align-items:center;">
+          <div style="font-size:0.78rem;color:var(--text-s);font-weight:500;">System Health</div>
+          <div style="font-size:0.75rem;color:var(--dew-3);">● Live</div>
+        </div>
+        <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:0.8rem;margin-top:0.8rem;">
+          <div style="text-align:center;">
+            <div style="font-family:var(--font-head);font-size:1.2rem;font-weight:800;color:#fff;">99.9<span style="color:var(--ice-3);">%</span></div>
+            <div style="font-size:0.68rem;color:var(--text-s);">Uptime</div>
+          </div>
+          <div style="text-align:center;">
+            <div style="font-family:var(--font-head);font-size:1.2rem;font-weight:800;color:#fff;">12<span style="color:var(--ice-3);">ms</span></div>
+            <div style="font-size:0.68rem;color:var(--text-s);">Latency</div>
+          </div>
+          <div style="text-align:center;">
+            <div style="font-family:var(--font-head);font-size:1.2rem;font-weight:800;color:#fff;">0<span style="color:var(--dew-3);">!</span></div>
+            <div style="font-size:0.68rem;color:var(--text-s);">Incidents</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TECH STACK -->
+<section id="stack" class="tech-section">
+  <div class="section-label">Technology</div>
+  <h2>Our <span class="accent">Tech Stack</span></h2>
+  <p class="section-desc" style="margin: 0 auto; text-align:center;">Battle-tested tools, chosen for performance, reliability, and long-term maintainability.</p>
+
+  <div class="tech-scroll">
+    <div class="tech-pill">React / Next.js</div>
+    <div class="tech-pill">TypeScript</div>
+    <div class="tech-pill">Node.js</div>
+    <div class="tech-pill">Go</div>
+    <div class="tech-pill">Python</div>
+    <div class="tech-pill">Rust</div>
+    <div class="tech-pill">PostgreSQL</div>
+    <div class="tech-pill">Redis</div>
+    <div class="tech-pill">Kafka</div>
+    <div class="tech-pill">Kubernetes</div>
+    <div class="tech-pill">Docker</div>
+    <div class="tech-pill">Terraform</div>
+    <div class="tech-pill">AWS</div>
+    <div class="tech-pill">GCP</div>
+    <div class="tech-pill">Azure</div>
+    <div class="tech-pill">GraphQL</div>
+    <div class="tech-pill">gRPC</div>
+    <div class="tech-pill">LangChain</div>
+    <div class="tech-pill">PyTorch</div>
+    <div class="tech-pill">Elasticsearch</div>
+    <div class="tech-pill">Prometheus</div>
+    <div class="tech-pill">GitHub Actions</div>
+  </div>
+</section>
+
+<!-- CTA BANNER -->
+<div class="cta-banner" id="contact">
+  <div class="section-label" style="margin-bottom:1.2rem;">Let's Build Together</div>
+  <h2>Ready to Engineer<br><span class="accent">Your Next Breakthrough?</span></h2>
+  <p>Whether you're scaling from 0 to 1 or 1 to infinity — IceDews Labs has the expertise to get you there, faster.</p>
+  <div style="display:flex;gap:1rem;justify-content:center;flex-wrap:wrap;">
+    <a href="mailto:icedewslabs@gmail.com" class="btn-primary">Start a Conversation</a>
+    <a href="#" class="btn-outline">View Case Studies →</a>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-brand">
+    <a href="#" class="logo" style="display:inline-flex;margin-bottom:0.5rem;">
+      <svg width="28" height="28" viewBox="0 0 36 36" fill="none">
+        <circle cx="18" cy="18" r="17" stroke="#0da8e8" stroke-width="1" opacity="0.4"/>
+        <line x1="18" y1="4" x2="18" y2="32" stroke="#5dcaf9" stroke-width="1.5" stroke-linecap="round"/>
+        <line x1="4" y1="18" x2="32" y2="18" stroke="#5dcaf9" stroke-width="1.5" stroke-linecap="round"/>
+        <circle cx="18" cy="18" r="4" fill="#0da8e8" opacity="0.9"/>
+      </svg>
+      <span class="logo-text" style="font-size:1.1rem;margin-left:8px;">Ice<span>Dews</span> Labs</span>
+    </a>
+    <p>Engineering tomorrow's infrastructure today. Trusted by 50+ enterprise teams across the globe.</p>
+    <div style="display:flex;gap:0.8rem;margin-top:1.2rem;">
+      <a href="#" style="width:34px;height:34px;background:rgba(13,168,232,0.08);border:1px solid rgba(93,202,249,0.15);border-radius:8px;display:flex;align-items:center;justify-content:center;text-decoration:none;font-size:0.8rem;color:var(--text-s);transition:all 0.2s;" onmouseover="this.style.borderColor='#5dcaf9'" onmouseout="this.style.borderColor='rgba(93,202,249,0.15)'">𝕏</a>
+      <a href="#" style="width:34px;height:34px;background:rgba(13,168,232,0.08);border:1px solid rgba(93,202,249,0.15);border-radius:8px;display:flex;align-items:center;justify-content:center;text-decoration:none;font-size:0.8rem;color:var(--text-s);transition:all 0.2s;" onmouseover="this.style.borderColor='#5dcaf9'" onmouseout="this.style.borderColor='rgba(93,202,249,0.15)'">in</a>
+      <a href="#" style="width:34px;height:34px;background:rgba(13,168,232,0.08);border:1px solid rgba(93,202,249,0.15);border-radius:8px;display:flex;align-items:center;justify-content:center;text-decoration:none;font-size:0.85rem;color:var(--text-s);transition:all 0.2s;" onmouseover="this.style.borderColor='#5dcaf9'" onmouseout="this.style.borderColor='rgba(93,202,249,0.15)'">⌥</a>
+    </div>
+  </div>
+
+  <div class="footer-col">
+    <h5>Services</h5>
+    <ul>
+      <li><a href="#">Cloud Architecture</a></li>
+      <li><a href="#">Full-Stack Dev</a></li>
+      <li><a href="#">AI & ML</a></li>
+      <li><a href="#">Cybersecurity</a></li>
+      <li><a href="#">Data Engineering</a></li>
+    </ul>
+  </div>
+
+  <div class="footer-col">
+    <h5>Company</h5>
+    <ul>
+      <li><a href="#">About Us</a></li>
+      <li><a href="#">Careers</a></li>
+      <li><a href="#">Case Studies</a></li>
+      <li><a href="#">Blog</a></li>
+      <li><a href="#">Press Kit</a></li>
+    </ul>
+  </div>
+
+  <div class="footer-col">
+    <h5>Contact</h5>
+    <ul>
+      <li><a href="mailto:icedewslabs@gmail.com">icedewslabs@gmail.com</a></li>
+      <li><a href="#">Kolkata, WB, India</a></li>
+      <li><a href="#">Schedule a Call</a></li>
+    </ul>
+  </div>
+</footer>
+
+<div class="footer-bottom">
+  <span>© 2026 IceDews Labs Pvt. Ltd. All rights reserved.</span>
+  <div class="footer-bottom-links">
+    <a href="#">Privacy Policy</a>
+    <a href="#">Terms of Service</a>
+    <a href="#">Cookies</a>
+  </div>
+</div>
+
+</body>
+</html>
